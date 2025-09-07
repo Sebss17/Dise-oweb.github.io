@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conecta ECCI – Formulario de Inscripción</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <header>
+        <img src="logo/logo_a.png" alt="Logo ECCI" class="logo">
+        <div class="header-text">
+            <h1>Conecta ECCI – Red de Emprendedores</h1>
+            <p>Formulario de Inscripción</p>
+        </div>
+    </header>
+    <main>
+        <form id="inscriptionForm" novalidate>
+            <fieldset>
+                <legend>Datos Personales</legend>
+                <label>Nombre Completo: <input type="text" name="nombre" maxlength="40" required></label>
+                <label>No. de Cédula: <input type="text" name="cedula" maxlength="20" required></label>
+                <label>Número de Celular: <input type="tel" name="celular" maxlength="10" required></label>
+                <label>Tipo de Vinculación:
+                    <select name="vinculacion" required>
+                        <option value="">Seleccione...</option>
+                        <option value="estudiante">Estudiante actual</option>
+                        <option value="egresado">Egresado</option>
+                        <option value="administrativo">Administrativo</option>
+                        <option value="docente">Docente</option>
+                    </select>
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend>Datos del Emprendimiento</legend>
+                <label>Nombre del Emprendimiento: <input type="text" name="emprendimiento" maxlength="40" required></label>
+                <label>Correo Empresarial: <input type="email" name="correo" maxlength="30" required></label>
+                <label>Tipo de Actor:
+                    <select name="actor" required>
+                        <option value="emprendimiento">Emprendimiento</option>
+                        <option value="negocio">Negocio</option>
+                        <option value="empresa">Empresa</option>
+                    </select>
+                </label>
+                <label>Descripción Corta: <textarea name="descripcion" maxlength="60" required></textarea></label>
+                <label>Productos o Servicios: <textarea name="productos"></textarea></label>
+                <label>Categoría:
+                    <select name="categoria" required>
+                        <option value="alimentos">Alimentos y bebidas</option>
+                        <option value="moda">Moda y accesorios</option>
+                        <option value="creativos">Servicios creativos</option>
+                        <option value="tecnologia">Tecnología y software</option>
+                        <option value="educacion">Educación y formación</option>
+                        <option value="salud">Bienestar y salud</option>
+                        <option value="gastronomia">Gastronomía</option>
+                        <option value="ingenieria">Servicios de ingeniería</option>
+                        <option value="consultoria">Asesoría y consultoría</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </label>
+                <label>Fecha de Creación: <input type="date" name="fecha"></label>
+            </fieldset>
+            <fieldset>
+                <legend>Contacto y Cobertura</legend>
+                <label>Canales de Contacto:
+                    <input type="checkbox" name="canales" value="instagram"> Instagram
+                    <input type="checkbox" name="canales" value="facebook"> Facebook
+                    <input type="checkbox" name="canales" value="web"> Página web
+                    <input type="checkbox" name="canales" value="whatsapp"> WhatsApp
+                    <input type="checkbox" name="canales" value="fisica"> Ubicación física
+                </label>
+                <label>Cobertura del Negocio:
+                    <select name="cobertura">
+                        <option value="ciudad">Ciudad</option>
+                        <option value="departamento">Departamento</option>
+                        <option value="nacional">Nacional</option>
+                        <option value="internacional">Internacional</option>
+                        <option value="zonal">Zonal (localidad)</option>
+                    </select>
+                </label>
+                <label>Anexar Logo (máx. 10MB): <input type="file" name="logo" accept="image/*"></label>
+            </fieldset>
+            <fieldset>
+                <legend>Consentimientos</legend>
+                <label>¿Autoriza la publicación en el Directorio de Emprendedores ECCI?
+                    <input type="radio" name="publicacion" value="acepto" required> Acepto
+                    <input type="radio" name="publicacion" value="no_acepto"> No acepto
+                </label>
+                <label>¿Autoriza la recepción de información institucional?
+                    <input type="radio" name="informacion" value="acepto" required> Acepto
+                    <input type="radio" name="informacion" value="no_acepto"> No acepto
+                </label>
+            </fieldset>
+            <fieldset>
+                <legend>Comentarios</legend>
+                <textarea name="comentarios" placeholder="Escribe tus comentarios aquí..."></textarea>
+            </fieldset>
+            <div class="form-actions">
+                <input type="submit" value="Enviar">
+                <input type="reset" value="Borrar formulario">
+            </div>
+        </form>
+    </main>
+    <footer>
+        <p>© 2025 Universidad ECCI - Innovación y Emprendimiento</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('inscriptionForm');
+            if (!form) {
+                console.error('Formulario no encontrado');
+                return;
+            }
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault(); // Evita el envío por defecto
+
+                // Validación de campos obligatorios
+                const nombre = document.querySelector('input[name="nombre"]').value;
+                if (!nombre) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Por favor, ingrese su nombre completo.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                const cedula = document.querySelector('input[name="cedula"]').value;
+                if (!cedula) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Por favor, ingrese su número de cédula.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                const celular = document.querySelector('input[name="celular"]').value;
+                if (!celular || celular.length !== 10 || !/^\d+$/.test(celular)) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'El número de celular debe contener exactamente 10 dígitos numéricos.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                const correo = document.querySelector('input[name="correo"]').value;
+                if (!correo) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Por favor, ingrese su correo empresarial.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                const emprendimiento = document.querySelector('input[name="emprendimiento"]').value;
+                if (!emprendimiento) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Por favor, ingrese el nombre del emprendimiento.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                const descripcion = document.querySelector('textarea[name="descripcion"]').value;
+                if (!descripcion) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Por favor, ingrese una descripción corta.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                const vinculacion = document.querySelector('select[name="vinculacion"]').value;
+                if (!vinculacion || vinculacion === "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Por favor, seleccione un tipo de vinculación.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                const actor = document.querySelector('select[name="actor"]').value;
+                if (!actor || actor === "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Por favor, seleccione un tipo de actor.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                const categoria = document.querySelector('select[name="categoria"]').value;
+                if (!categoria || categoria === "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Por favor, seleccione una categoría.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                // Validación de consentimientos (al menos uno debe estar seleccionado)
+                const publicacion = document.querySelector('input[name="publicacion"]:checked');
+                const informacion = document.querySelector('input[name="informacion"]:checked');
+                if (!publicacion || !informacion) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: 'Por favor, seleccione ambos consentimientos.',
+                        confirmButtonText: 'OK'
+                    });
+                    return;
+                }
+
+                // Alerta de confirmación antes de enviar
+                Swal.fire({
+                    title: '¿Confirmar envío?',
+                    text: '¿Está seguro de enviar el formulario?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#1E40AF',
+                    cancelButtonColor: '#9CA3AF',
+                    confirmButtonText: 'Sí, enviar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Simulación de envío exitoso
+                        Swal.fire({
+                            icon: 'success',
+                            title: '¡Enviado!',
+                            text: 'El formulario se ha enviado correctamente.',
+                            confirmButtonText: 'OK'
+                        }).then(() => {
+                            // Reiniciar el formulario
+                            form.reset();
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
